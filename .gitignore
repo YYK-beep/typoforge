@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+*.pdb
+
+# Generated documents & benchmark scratch outputs
+*.docx
+*.pdf
+/benchmarks/out/
+/batch_out/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

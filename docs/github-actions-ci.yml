@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test-and-build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Run unit & integration tests
+        run: cargo test --verbose
+      - name: Run Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Build release binary
+        run: cargo build --release
+      - name: Smoke test CLI build + audit
+        shell: bash
+        run: |
+          BIN="target/release/typoforge"
+          if [ "${{ runner.os }}" = "Windows" ]; then BIN="target/release/typoforge.exe"; fi
+          "$BIN" --version
+          "$BIN" build examples/thesis/benchmark_thesis.md -o smoke.docx
+          "$BIN" audit smoke.docx --json
+          rm -f smoke.docx

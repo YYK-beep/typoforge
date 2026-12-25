@@ -1,0 +1,20 @@
+[package]
+name = "typoforge"
+version = "0.1.0"
+edition = "2021"
+authors = ["YYK-beep"]
+license = "MIT"
+description = "High-speed pure-Rust Chinese academic Word (OOXML .docx) typesetting CLI with a native LaTeX-to-OMML compiler"
+repository = "https://github.com/YYK-beep/typoforge"
+readme = "README.md"
+keywords = ["docx", "ooxml", "omml", "latex", "typesetting"]
+categories = ["command-line-utilities", "text-processing"]
+
+[dependencies]
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
